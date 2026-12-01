@@ -1,0 +1,58 @@
+body {
+  margin: 0;
+  background: #bfe3ea;
+  color: #3b2f2f;
+  font-family: system-ui, sans-serif;
+}
+.stage {
+  min-height: 100vh;
+  min-height: 100svh;
+  box-sizing: border-box;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  text-align: center;
+  overflow: hidden;
+}
+h1 {
+  display: flex;
+  gap: 2vw;
+  margin: 0;
+  font-size: clamp(72px, 20vw, 200px);
+  line-height: 1;
+}
+/* lớp ngoài: bóng đổ và chuyển động */
+h1 span {
+  rotate: var(--r);
+  transform-origin: top center;
+  filter: drop-shadow(0 8px 4px rgb(0 0 0 / .25));
+  animation:
+    drop .9s cubic-bezier(.3, 1.4, .5, 1) calc(var(--i) * .25s) both,
+    sway 3s ease-in-out calc(1.6s + var(--i) * .25s) infinite;
+}
+/* lớp trong: tờ giấy được cắt */
+h1 b {
+  display: block;
+  padding: .1em .15em;
+  background: #fff8ec;
+  color: #e4572e;
+  clip-path: polygon(3% 2%, 50% 0, 97% 4%, 100% 50%, 96% 98%, 52% 95%, 2% 100%, 0 48%);
+}
+h1 span:nth-child(2) b { color: #2e8b74; }
+h1 span:nth-child(3) b { color: #d99a1e; }
+
+@keyframes drop {
+  from { translate: 0 -100vh; }
+  to   { translate: 0 0; }
+}
+@keyframes sway {
+  0%, 100% { rotate: var(--r); }
+  50%      { rotate: calc(var(--r) * -1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  h1 span { animation: none; }
+}

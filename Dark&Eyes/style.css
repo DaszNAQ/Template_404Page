@@ -1,0 +1,119 @@
+body { margin:0; background:#222038; color:#fff6d8; font-family:system-ui,sans-serif; }
+
+.stage {
+  min-height: 100vh;
+  min-height: 100svh;
+  box-sizing: border-box;
+  padding: 24px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(96px, 28vw, 260px);
+  line-height: 1;
+}
+
+p {
+  margin: 0;
+  font-size: clamp(16px, 2.5vw, 20px);
+}
+
+a {
+  position: relative;
+  z-index: 2;
+  padding: 12px 28px;
+  border-radius: 999px;
+  background: #ffd66b;
+  color: #101018;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* lớp tối: chỗ có quầng sáng thì nội dung lộ ra */
+.lights { position:fixed; inset:0; z-index:1; overflow:hidden;
+  background:#7d7b7b; mix-blend-mode:multiply; pointer-events:none; }
+
+.lights i { width:75vmax; aspect-ratio:1; border-radius:50%;
+  background:radial-gradient(closest-side, #eee, #9999 40%, transparent); }
+
+.eyes b {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  translate: -50% -50%;
+  animation: wake 6s ease-in-out var(--d) infinite;
+}
+
+.lights i {
+  width: 90vmax;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #fff, #fff8 40%, transparent);
+}
+
+.eyes {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.eyes b {
+  display: flex;
+  gap: clamp(6px, 1.2vw, 14px);
+}
+
+.eyes b::before,
+.eyes b::after {
+  content: "";
+  width: clamp(10px, 1.8vw, 20px);
+  aspect-ratio: 3/4;
+  border-radius: 50%;
+  background: #d4ff6a;
+  box-shadow: 0 0 12px 4px #b8ff5c, 0 0 36px 12px #b8ff5c66;
+  animation: blink 3s var(--d) infinite;
+}
+
+@keyframes wake {
+
+  0%,
+  15%,
+  85%,
+  100% {
+    opacity: 0;
+  }
+
+  40%,
+  60% {
+    opacity: 1;
+  }
+}
+
+@keyframes blink {
+
+  0%,
+  90%,
+  100% {
+    scale: 1 1;
+  }
+
+  95% {
+    scale: 1 .1;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+
+  .lights i,
+  .eyes b,
+  .eyes b::before,
+  .eyes b::after {
+    animation: none;
+  }
+}
